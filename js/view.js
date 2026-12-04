@@ -593,7 +593,7 @@ function createVoucherQRview() {
 
   var footer = '';
   footer += '<button type="button" class="btn btn-secondary mx-2" onclick="return backForm();">返回 Back</button>';
-  footer += '<button type="button" class="btn btn-warning mx-2" onclick="return submitOrder();">確定落單 Confirm Order</button>';
+  footer += '<button type="button" id="confirmOrderBtn" class="btn btn-warning mx-2" onclick="return submitOrder();">確定落單 Confirm Order</button>';
 
   showConfirmModal('你的選擇 Your Choice',body,footer);
   calcPoints();

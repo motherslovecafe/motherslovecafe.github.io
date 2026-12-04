@@ -240,7 +240,18 @@ function calcPoints() {
     orderForm.useCoupon = useCoupon;
   }
 
-  document.getElementById('calcPoints').innerHTML = points;
+  var pt_label = document.getElementById('calcPoints');
+  pt_label.innerHTML = points;
+
+  var confirmOrderBtn = document.getElementById('confirmOrderBtn');
+
+  if (points > userinfo.points) {
+    pt_label.classList.add('text-danger');
+    confirmOrderBtn.disabled = true;
+  }else{
+    pt_label.classList.remove('text-danger');
+    confirmOrderBtn.disabled = false;
+  }
 }
 
 function submitConfigEdit(ind) {
@@ -515,7 +526,7 @@ async function gasOrder(code) {
 }
 
 async function gasCompleteOrder(code) {
-  on();
+  // on();
   // inputModal.hide();
   var userinfo = getUserInfo();
 
@@ -543,7 +554,7 @@ async function gasCompleteOrder(code) {
         createErrorView(data.error_msg);
       }
     }
-    off();
+    // off();
   } catch (error) {
     console.error('Failed to read response:', error);
   }

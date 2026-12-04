@@ -831,7 +831,7 @@ async function gasLogin(access_token) {
           if (userinfo.available_coupons > 0) {
             createFreeForBYOCView();
           }
-          getImageDimensions('img/ads.JPG')
+          getImageDimensions('img/ads.GIF')
           .then(({ width, height }) => createAdsView(`${width}`, `${height}`))
           .catch((err) => console.error('Failed to load image', err));
           off();

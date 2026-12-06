@@ -1,4 +1,4 @@
-const GAS_URL = 'https://script.google.com/macros/s/AKfycbyqLxW85etYKCAgT4wW-Sg3ZiB1ooUmdebcLr3so8pgIrwT8mlUqUdYYAEWWSdgC7Ad/exec';
+const GAS_URL = 'https://script.google.com/macros/s/AKfycbygueMLXy0UZdkwO-_nlWW89pV0sHMyfpymYfZuaMjmNVwrfMW8-jsQVMel_hUEbok6/exec';
 const YOUR_CLIENT_ID = '223887521833-37kdjp7rfucrpsidm1acciabl1soeegq.apps.googleusercontent.com'; 
 const YOUR_REDIRECT_URI = 'https://motherslovecafe.github.io';
 const lang_op = {

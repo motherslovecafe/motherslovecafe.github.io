@@ -1154,6 +1154,37 @@ function createMemEnquiryView() {
 
 }
 
+function createCancelOrderView(key) {
+  var allOrdersJson = getAllOrders();
+  var allOrders = allOrdersJson.orders?allOrdersJson.orders:null;
+  if (allOrders[key]) {
+    var order = allOrders[key];
+
+    var userinfo = getUserInfo();
+    var body = '<div class="container col-11 mt-3 mb-3">';
+
+    body += '<p><strong>'+key+'<br> <span class="text-warning">'+allOrders[key].user+'</span></strong><br>'+allOrders[key].item;
+    if (allOrders[key].hasOwnProperty('pref')) {
+      body += ' <span class="badge rounded-pill bg-'+(allOrders[key].pref=='H'?'danger':'primary')+'">'+allOrders[key].pref+'</span>';
+    }
+    body += (allOrders[key].hasOwnProperty('byoc') && allOrders[key].byoc)?' <span class="badge rounded-pill bg-success"><i class="fa fa-coffee"></i></span>':'';
+
+    if (allOrders[key].opt) {
+      for (var opt in allOrders[key].opt) {
+        body += '<br><small class="text-secondary"> - '+allOrders[key].opt[opt]+'</small>';
+      }
+    }
+    body += (allOrders[key].ts)?'<br><br><small class="text-secondary">'+allOrders[key].ts.split(' ')[1]+'</small>':'';
+    body += '</p>';
+
+    body += '</div>';
+
+    var title = '<strong class="text-danger">取消訂單 Cancel Order</strong>';
+    var footer = '<button type="button" id="cancelOrderBtn" class="btn btn-danger mx-2" onclick="return gasCancelOrder(&#39;'+key+'&#39;);">取消訂單 Cancel Order</button>';
+    showInputModal(title,body,footer);
+  }
+}
+
 
 function createShopOrdersView() {
   var userinfo = getUserInfo();
@@ -1207,10 +1238,18 @@ function createShopOrdersView() {
         count++;
         var li = '';
         li += '<li class="list-group-item d-flex justify-content-between align-items-center">';
-        if (allOrders[key].status == 'P') {
-          li += '<p><button class="btn btn-warning" id="'+allOrders[key].oid+'" onclick="return gasCompleteOrder(&#39;'+allOrders[key].oid+'&#39;);"><strong>'+allOrders[key].oid+'</strong></button> <br> <strong class="text-warning">'+allOrders[key].user+'</strong><br>'+allOrders[key].item;
-        }else{
-          li += '<p><strong>'+allOrders[key].oid+'<br> <span class="text-warning">'+allOrders[key].user+'</span></strong><br>'+allOrders[key].item;
+        switch (allOrders[key].status) {
+          case "P":
+            li += '<p><button class="btn btn-warning" id="'+allOrders[key].oid+'" onclick="return gasCompleteOrder(&#39;'+allOrders[key].oid+'&#39;);"><strong>'+allOrders[key].oid+'</strong></button> <br> <strong class="text-warning">'+allOrders[key].user+'</strong><br>'+allOrders[key].item;
+            break;
+          case "C":
+            li += '<p><strong>'+allOrders[key].oid+'<br> <span class="text-warning">'+allOrders[key].user+'</span></strong><br>'+allOrders[key].item;
+            break;
+          case "X":
+            li += '<p class="text-muted"><strong> [Cancel] '+allOrders[key].oid+'<br> <span class="text-secondary">'+allOrders[key].user+'</span></strong><br>'+allOrders[key].item;
+            break;
+          default:
+            li += '<p><strong>'+allOrders[key].oid+'<br> <span class="text-warning">'+allOrders[key].user+'</span></strong><br>'+allOrders[key].item;
         }
         if (allOrders[key].hasOwnProperty('pref')) {
           li += ' <span class="badge rounded-pill bg-'+(allOrders[key].pref=='H'?'danger':'primary')+'">'+allOrders[key].pref+'</span>';
@@ -1224,6 +1263,9 @@ function createShopOrdersView() {
         }
         li += (allOrders[key].ts)?'<br><br><small class="text-secondary">'+allOrders[key].ts.split(' ')[1]+'</small>':'';
         li += '</p>';
+        if (allOrders[key].status == 'P') { // cancel btn for pending order only
+          li += '<i class="fa-solid fa-circle-xmark text-danger" onclick="createCancelOrderView(&#39;'+key+'&#39;)"></i>';
+        }
         li += '</li>';
         orderHtmlStr = li + orderHtmlStr;
       });
@@ -1263,10 +1305,22 @@ function createTxView() {
   var o = userinfo.orders;
   if (o) {
     Object.keys(o).forEach(oid => {
-      var isPend = o[oid].status == 'P';
-      html += '<div class="alert alert-'+(isPend?'warning':'success')+'" role="alert">';
-      html += '<strong>'+(isPend?'⏳':'✅')+' ['+oid+'] </strong><br>';
+      var statusEmoji = '⏳';
+      var color = 'warning';
+      switch (o[oid].status) {
+        case "C":
+          statusEmoji = '✅';
+          color = 'success';
+          break;
+        case "X":
+          statusEmoji = '🛑';
+          color = 'secondary';
+          break;
+      }
+      html += '<div class="alert alert-'+color+'" role="alert">';
+      html += '<strong>'+statusEmoji+' ['+oid+'] </strong><br>';
       html += o[oid].item;
+      console.log(JSON.stringify(o[oid],0,2));
       if (o[oid].hasOwnProperty('pref')) {
         html += ' <span class="badge rounded-pill bg-'+(o[oid].pref=='H'?'danger':'primary')+'">'+o[oid].pref+'</span>';
       }

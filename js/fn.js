@@ -560,6 +560,41 @@ async function gasCompleteOrder(code) {
   }
 }
 
+async function gasCancelOrder(code) {
+  on();
+  inputModal.hide();
+  var userinfo = getUserInfo();
+
+  const payload = {
+    action: 'xo',
+    content: code,
+    ut: userinfo.ut
+  };
+
+  try {
+    const response = await fetch(GAS_URL, {
+      method: 'POST',
+      mode: 'cors',
+      headers: {
+        'Content-Type': 'text/plain;charset=utf-8' 
+      },
+      body: JSON.stringify(payload)
+    });
+    const data = await response.json();
+    if (data !== null) {
+      if (data.status=='0') {
+        sessionStorage.setItem('allOrders', JSON.stringify(data.res));
+        createShopOrdersView();
+      }else{
+        createErrorView(data.error_msg);
+      }
+    }
+    off();
+  } catch (error) {
+    console.error('Failed to read response:', error);
+  }
+}
+
 async function gasTopUp() {
   on();
   inputModal.hide();

@@ -20,6 +20,9 @@ container.addEventListener('touchstart', (e) => {
 container.addEventListener('touchmove', (e) => {
   if (!isPulling) return;
   
+  var callback = sessionStorage.getItem('callback');
+  if (callback == 'createMainView' )return;
+  
   currentY = e.touches[0].clientY;
   const pullDistance = currentY - startY;
 

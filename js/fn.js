@@ -877,9 +877,11 @@ async function gasLogin(access_token) {
           if (userinfo.available_coupons > 0) {
             createFreeForBYOCView();
           }
-          getImageDimensions('img/ads.GIF')
-          .then(({ width, height }) => createAdsView(`${width}`, `${height}`))
-          .catch((err) => console.error('Failed to load image', err));
+          if (newAdv) {
+            getImageDimensions(newAdv)
+            .then(({ width, height }) => createAdsView(`${width}`, `${height}`))
+            .catch((err) => console.error('Failed to load image', err));
+          }
           off();
         }else if (data.error_code=='106') {
           alert('No access. 您需要存取權限。');

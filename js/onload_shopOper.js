@@ -16,7 +16,12 @@ $(document).ready(function() {
     access_token = sessionStorage.getItem('access_token');
   }
   if (access_token !== null) {
-    createShopOrdersView();
+    gasGetAllOrders();
+    const intervalId = setInterval(() => {
+    console.log(456);
+      gasGetAllOrders();
+    }, 5000);
+    
   }else{
     off();
     createGLoginView();

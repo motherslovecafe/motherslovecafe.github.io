@@ -1189,7 +1189,7 @@ function createCancelOrderView(key) {
 function createShopOrdersView() {
   var userinfo = getUserInfo();
   if (userinfo.acl && userinfo.acl.includes('shopOper')){
-    gasGetAllOrders();
+    // gasGetAllOrders();
     var allOrdersJson = getAllOrders();
     var allOrders = allOrdersJson.orders?allOrdersJson.orders:null;
     var acceptOrder = allOrdersJson.acceptOrder;
@@ -1213,7 +1213,7 @@ function createShopOrdersView() {
 
     html += '<li class="list-group-item text-bg-light"><div class="btn-toolbar justify-content-between"><div class="btn-group">';
     for (var i = 0; i < o_flag_list.length; i++) {
-      html += '<button class="btn mx-1 btn-outline-warning'+(o_flag==i?' active':'')+' btn-sm rounded-pill" onclick="return selectOrderFlag('+i+');" id="order_flag_'+i+'"><strong><small>'+o_flag_list[i]+'</small></strong></button>';
+      html += '<button class="btn mx-1 btn-outline-warning'+(o_flag==i?' active':'')+' btn-sm rounded-pill" onclick="return selectOrderFlag('+i+');" id="order_flag_'+i+'">'+o_flag_list[i]+'</button>';
     }
     html += '</div>';
 
@@ -1229,6 +1229,7 @@ function createShopOrdersView() {
     }else{
       var count = 0;
       Object.keys(allOrders).forEach(key => {
+
         if (allOrders[key].status == 'P' && o_flag==2) {
           return;
         }
@@ -1243,13 +1244,13 @@ function createShopOrdersView() {
             li += '<p><button class="btn btn-warning" id="'+allOrders[key].oid+'" onclick="return gasCompleteOrder(&#39;'+allOrders[key].oid+'&#39;);"><strong>'+allOrders[key].oid+'</strong></button> <br> <strong class="text-warning">'+allOrders[key].user+'</strong><br>'+allOrders[key].item;
             break;
           case "C":
-            li += '<p><strong>'+allOrders[key].oid+'<br> <span class="text-warning">'+allOrders[key].user+'</span></strong><br>'+allOrders[key].item;
+            li += '<p><strong><i class="fa-solid fa-square-check text-success" style="font-size:18px;"></i> '+allOrders[key].oid+'<br> <span class="text-warning">'+allOrders[key].user+'</span></strong><br>'+allOrders[key].item;
             break;
           case "X":
-            li += '<p class="text-muted"><strong> [Cancel] '+allOrders[key].oid+'<br> <span class="text-secondary">'+allOrders[key].user+'</span></strong><br>'+allOrders[key].item;
+            li += '<p class="text-muted"><strong><i class="fa-solid fa-square-xmark text-danger" style="font-size:18px;"></i> '+allOrders[key].oid+'<br> <span class="text-secondary">'+allOrders[key].user+'</span></strong><br>'+allOrders[key].item;
             break;
           default:
-            li += '<p><strong>'+allOrders[key].oid+'<br> <span class="text-warning">'+allOrders[key].user+'</span></strong><br>'+allOrders[key].item;
+            li += '<p><strong><i class="fa-solid fa-square-check text-success" style="font-size:18px;"></i>'+allOrders[key].oid+'<br> <span class="text-warning">'+allOrders[key].user+'</span></strong><br>'+allOrders[key].item;
         }
         if (allOrders[key].hasOwnProperty('pref')) {
           li += ' <span class="badge rounded-pill bg-'+(allOrders[key].pref=='H'?'danger':'primary')+'">'+allOrders[key].pref+'</span>';
@@ -1273,11 +1274,15 @@ function createShopOrdersView() {
         orderHtmlStr += '<li class="list-group-item d-flex justify-content-between align-items-center">No Orders</li>';
       }
     }
+
     html += orderHtmlStr;
 
     html += '</ul>';
     html += '</div>';
     div.innerHTML = html;
+
+    
+
   }else{
     window.location.href = 'index.html';
   }
@@ -1300,25 +1305,28 @@ function createTxView() {
   content.appendChild(div);
   content.scrollTop = 0;
   div.id = 'txPage';
-  var html = '<div class="container col-11 mt-5 pb-5">';
+  var html = '<div class="container col-11 mt-5">';
 
   var o = userinfo.orders;
   if (o) {
     Object.keys(o).forEach(oid => {
-      var statusEmoji = '⏳';
+      var statusEmoji = '<i class="fa-solid fa-hourglass-start" style="font-size:18px;"></i>';
       var color = 'warning';
       switch (o[oid].status) {
         case "C":
-          statusEmoji = '✅';
+          statusEmoji = '<i class="fa-solid fa-square-check text-success" style="font-size:18px;"></i>';
           color = 'success';
           break;
         case "X":
-          statusEmoji = '🛑';
+          statusEmoji = '<i class="fa-solid fa-square-xmark text-danger" style="font-size:18px;"></i>';
           color = 'secondary';
           break;
       }
       html += '<div class="alert alert-'+color+'" role="alert">';
-      html += '<strong>'+statusEmoji+' ['+oid+'] </strong><br>';
+      html += '<btn class="btn w-100 text-reset text-start border-0" data-bs-toggle="collapse" href="#'+oid+'" role="button" aria-expanded="true" aria-controls="'+oid+'">';
+      html += '<strong>'+statusEmoji+' ['+oid+'] </strong>';
+
+      html += '<div class="collapse" id="'+oid+'">';
       html += o[oid].item;
       console.log(JSON.stringify(o[oid],0,2));
       if (o[oid].hasOwnProperty('pref')) {
@@ -1326,12 +1334,14 @@ function createTxView() {
       }
       html += (o[oid].hasOwnProperty('byoc') && o[oid].byoc)?'  <span class="badge rounded-pill bg-success"><i class="fa fa-coffee"></i></span>':'';
       if (o[oid].opt) {
-        html += '<ul>';
+        html += '<ul class="my-0">';
         for (var opt in o[oid].opt) {
           html += '<li><small>'+o[oid].opt[opt]+'</small></li>';
         }
         html += '</ul>';
       }
+  html += '</div>';
+      html += '</btn>';
       html += '</div>';
     });
   }
@@ -1382,12 +1392,44 @@ function createMainView() {
   var div = createCustomElement('div', 'container col_11');
   content.appendChild(div);
   div.id = 'mainPage';
-  var html = '<div class="container col-11 mt-5 pb-5"><ul class="list-group pb-5 mb-5">';
+  var html = '<div class="container col-11 col-lg-4 mt-5 pb-5"><ul class="list-group pb-5 mb-5">';
   html += '<li class="list-group-item d-flex justify-content-between align-items-center text-bg-warning">';
   html += '<strong>咖啡密語<br>The Coffee Whisper</strong>';
   html += '</li>';
-  html += '<li class="list-group-item d-flex justify-content-between align-items-center ">';
-  html += (userinfo.noti.announcement?userinfo.noti.announcement:'沒有內容 No Content');
+  html += '<li class="list-group-item d-flex justify-content-between align-items-center">';
+
+  if (advList.length < 1) {
+    html += (userinfo.noti.announcement?userinfo.noti.announcement:'沒有內容 No Content');
+  }else{
+    html += '<div class="d-flex col flex-column align-items-center">';
+    html += '<div id="carouselExampleAutoplaying" class="carousel slide" data-bs-ride="carousel">';
+    html += '<div id="carouselExampleIndicators" class="carousel slide">';
+    html += '  <div class="carousel-indicators">';
+    for (var i = 0; i < advList.length; i++) {
+      html += '    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="'+i+'" '+(i==0?' class="active" aria-current="true"':'')+' aria-label="Slide '+i+'"></button>';
+    }
+    html += '  </div>';
+    html += '  <div class="carousel-inner">';
+    for (var i = 0; i < advList.length; i++) {
+      html += '    <div class="carousel-item'+(i==0?' active':'')+'">';
+      html += '      <img src="'+advList[i]+'" class="d-block w-100" alt="...">';
+      html += '    </div>'; 
+    }
+    html += '  <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">';
+    html += '    <span class="carousel-control-prev-icon" aria-hidden="true"></span>';
+    html += '    <span class="visually-hidden">Previous</span>';
+    html += '  </button>';
+    html += '  <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">';
+    html += '    <span class="carousel-control-next-icon" aria-hidden="true"></span>';
+    html += '    <span class="visually-hidden">Next</span>';
+    html += '  </button>';
+    html += '</div>';
+    html += '</div>';
+
+  }
+
+  
+
   html += '</li>';
   html += '</ul>';
   html += '</div>';

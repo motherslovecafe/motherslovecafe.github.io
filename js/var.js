@@ -23,5 +23,5 @@ var footer = document.getElementById('container_footer');
 var sysRec = {};
 var s_code = '';
 var app_name = "Mother's Love Café";
-var advList = ['img/ads.gif', 'img/ads.jpg'];
+var advList = ['img/ads.GIF', 'img/ads.JPG'];
 var newAdv = '';

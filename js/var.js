@@ -24,4 +24,4 @@ var sysRec = {};
 var s_code = '';
 var app_name = "Mother's Love Café";
 var advList = ['img/ads.GIF', 'img/ads.JPG'];
-var newAdv = 'ads_milk_foam.GIF';
+var newAdv = 'img/ads_milk_foam.GIF';

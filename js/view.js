@@ -1265,7 +1265,7 @@ function createShopOrdersView() {
         li += (allOrders[key].ts)?'<br><br><small class="text-secondary">'+allOrders[key].ts.split(' ')[1]+'</small>':'';
         li += '</p>';
         if (allOrders[key].status == 'P') { // cancel btn for pending order only
-          li += '<i class="fa-solid fa-circle-xmark text-danger" onclick="createCancelOrderView(&#39;'+key+'&#39;)"></i>';
+          li += '<i class="fa-solid fa-circle-xmark text-secondary" onclick="createCancelOrderView(&#39;'+key+'&#39;)"></i>';
         }
         li += '</li>';
         orderHtmlStr = li + orderHtmlStr;

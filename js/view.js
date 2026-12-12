@@ -1243,7 +1243,7 @@ function createShopOrdersView() {
           case "P":
             li += '<p><button class="btn btn-warning" id="'+allOrders[key].oid+'" onclick="return gasCompleteOrder(&#39;'+allOrders[key].oid+'&#39;);"><strong>'+allOrders[key].oid+'</strong></button> <br> <strong class="text-warning">'+allOrders[key].user+'</strong><br>'+allOrders[key].item;
             break;
-          case "C":
+          case "O":
             li += '<p><strong><i class="fa-solid fa-square-check text-success" style="font-size:18px;"></i> '+allOrders[key].oid+'<br> <span class="text-warning">'+allOrders[key].user+'</span></strong><br>'+allOrders[key].item;
             break;
           case "X":
@@ -1313,7 +1313,7 @@ function createTxView() {
       var statusEmoji = '<i class="fa-solid fa-hourglass-start" style="font-size:18px;"></i>';
       var color = 'warning';
       switch (o[oid].status) {
-        case "C":
+        case "O":
           statusEmoji = '<i class="fa-solid fa-square-check text-success" style="font-size:18px;"></i>';
           color = 'success';
           break;

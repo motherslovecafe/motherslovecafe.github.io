@@ -482,7 +482,7 @@ function createMainView() {
   div.id = 'mainPage';
   var html = '<div class="container col-11 mt-5 pb-5"><ul class="list-group pb-5 mb-5">';
   html += '<li class="list-group-item d-flex justify-content-between align-items-center text-bg-warning">';
-  html += '<strong>咖啡密語<br>The Coffee Whisper</strong>';
+  html += '<strong>開放時間 Opening：<br>11:00-13:30 / 15:30-16:40</strong>';
   html += '</li>';
   html += '<li class="list-group-item d-flex justify-content-between align-items-center ">';
   html += (userinfo.noti.announcement?userinfo.noti.announcement:'沒有內容 No Content');
